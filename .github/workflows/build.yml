@@ -22,40 +22,6 @@ jobs:
         run: dotnet restore unlockfps_nc\unlockfps_nc.csproj
 
       - name: Build UnlockerStub (C++)
-        run: msbuild UnlockerStub\UnlockerStub.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
-
-      - name: Publish unlockfps_nc (ReleaseMin)
-        run: dotnet publish unlockfps_nc\unlockfps_nc.csproj -c ReleaseMin -r win-x64 -f net8.0-windows --self-contained false -p:PublishSingleFile=true -p:PublishReadyToRun=false
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: unlockfps_nc-ReleaseMin
-          path: unlockfps_nc\bin\ReleaseMin\net8.0-windows\win-x64\publish\**\*.exe
-name: Build genshin-fps-unlock
-
-on:
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
-
-      - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
-
-      - name: Restore .NET dependencies
-        run: dotnet restore unlockfps_nc\unlockfps_nc.csproj
-
-      - name: Build UnlockerStub (C++)
         run: msbuild UnlockerStub\UnlockerStub.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:SolutionDir=${{ github.workspace }}\
 
       - name: Copy UnlockerStub.dll (fallback if nested)
